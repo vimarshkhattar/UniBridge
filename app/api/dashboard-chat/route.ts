@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import Groq from "groq-sdk";
+import { guardAiRoute } from "@/lib/api-guard";
 import { GROQ_MODEL } from "@/lib/groq-model";
 import { dashboardChatSchema } from "@/lib/validation";
 
@@ -31,6 +32,9 @@ function fallbackAnswer(question: string) {
 }
 
 export async function POST(request: Request) {
+  const guard = await guardAiRoute();
+  if (guard.response) return guard.response;
+
   let body: unknown;
 
   try {

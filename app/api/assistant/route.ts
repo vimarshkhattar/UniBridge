@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import Groq from "groq-sdk";
+import { guardAiRoute } from "@/lib/api-guard";
 import { GROQ_MODEL } from "@/lib/groq-model";
 import { aiAssistantSchema } from "@/lib/validation";
 
@@ -59,7 +60,17 @@ function mockResponse(input: ReturnType<typeof aiAssistantSchema.parse>) {
 }
 
 export async function POST(request: Request) {
-  const body = await request.json();
+  const guard = await guardAiRoute();
+  if (guard.response) return guard.response;
+
+  let body: unknown;
+
+  try {
+    body = await request.json();
+  } catch {
+    return NextResponse.json({ error: "Invalid assistant request." }, { status: 400 });
+  }
+
   const parsed = aiAssistantSchema.safeParse(body);
   if (!parsed.success) {
     return NextResponse.json({ error: "Invalid assistant request.", issues: parsed.error.flatten() }, { status: 400 });
