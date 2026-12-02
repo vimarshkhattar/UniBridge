@@ -12,19 +12,21 @@ Live site: [https://uni-bridge-nu.vercel.app](https://uni-bridge-nu.vercel.app)
 
 ### Landing
 
-![UniBridge landing page](docs/screenshots/landing.png)
+<img width="1511" height="835" alt="Screenshot 2026-12-02 at 12 07 58" src="https://github.com/user-attachments/assets/22459cd5-368b-45d2-ae89-c985012a0ac4" /> 
 
 ### Dashboard
 
-![UniBridge dashboard](docs/screenshots/dashboard.png)
+<img width="1512" height="835" alt="Screenshot 2026-12-02 at 12 08 38" src="https://github.com/user-attachments/assets/d73fb77e-680f-441c-80c6-600a06558fac" />
+
 
 ### Discover
 
-![UniBridge discover page](docs/screenshots/discover.png)
+<img width="1512" height="834" alt="Screenshot 2026-12-02 at 12 09 28" src="https://github.com/user-attachments/assets/205ff21f-1d38-4ebe-a586-aa78920d0d78" />
+
 
 ### Events
 
-![UniBridge events page](docs/screenshots/events.png)
+<img width="1512" height="836" alt="Screenshot 2026-12-02 at 12 09 47" src="https://github.com/user-attachments/assets/cb26e8ad-6d62-4340-93d3-5d22025abbde" />
 
 
 ## Features
