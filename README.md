@@ -8,17 +8,17 @@ The platform also supports practical campus-life workflows: students can browse 
 
 Live site: [https://uni-bridge-nu.vercel.app](https://uni-bridge-nu.vercel.app)
 
-## Preview
+## Screenshots
+
+### Landing
 
 ![UniBridge landing page](docs/screenshots/landing.png)
-
-## Screenshots
 
 ### Dashboard
 
 ![UniBridge dashboard](docs/screenshots/dashboard.png)
 
-### Discover Students
+### Discover
 
 ![UniBridge discover page](docs/screenshots/discover.png)
 
@@ -37,9 +37,12 @@ Live site: [https://uni-bridge-nu.vercel.app](https://uni-bridge-nu.vercel.app)
 - Saved profiles in the Connections page
 - Campus events with join and buddy-request actions
 - Event buddy groups with create, join, leave, delete, member lists, preferences, and group conversation
+- Email confirmation on signup, then a persistent session so you sign in once
+- In-app notifications for connection requests and buddy-group messages
 - Dashboard chatbot for general university and campus-life questions
 - Communication helper for drafting polished university messages
-- Practical guides for common international student situations
+- AI routes require a signed-in session and allow 15 requests per minute per user
+- Practical guides for common situations new and transfer students run into
 - Production-backed Supabase data for users, profiles, requests, events, groups, and messages
 
 ## Tech Stack
@@ -60,8 +63,8 @@ Live site: [https://uni-bridge-nu.vercel.app](https://uni-bridge-nu.vercel.app)
 app/                 Next.js routes and pages
 components/          Reusable UI and feature components
 lib/                 Data access, validation, matching, and Supabase helpers
-supabase/            Database reset, schema, seed, and messaging SQL
-docs/screenshots/    README screenshots
+supabase/            Database schema, seed, messaging, notifications, and migrations
+docs/                Backend review notes and README screenshots
 ```
 
 ## Environment Variables
@@ -99,26 +102,33 @@ http://localhost:3000
 
 ## Supabase Setup
 
-Run these files in Supabase SQL Editor in this order:
+Run these files in the Supabase SQL Editor in this order. Each one is additive
+and safe to re-run, apart from `reset.sql`.
 
-1. `supabase/reset.sql`
-2. `supabase/schema.sql`
-3. `supabase/seed.sql`
-4. `supabase/messaging.sql`
+| # | File | What it does |
+| --- | --- | --- |
+| 1 | `supabase/reset.sql` | Drops existing tables. **Only run this when you are happy to delete test data.** |
+| 2 | `supabase/schema.sql` | Core tables, row-level security, and the profile trigger |
+| 3 | `supabase/seed.sql` | Universities, interests, and the course catalogue |
+| 4 | `supabase/messaging.sql` | Direct messages between accepted connections |
+| 5 | `supabase/notifications.sql` | Notifications table and the new-message trigger |
+| 6 | `supabase/group-messages.sql` | Buddy-group conversations and their notification trigger |
+| 7 | `supabase/profile-courses.sql` | Adds `profiles.courses`, without which courses do not save |
+| 8 | `supabase/backend-fixes.sql` | Foreign-key indexes and tighter RLS on requests, connections, and messages |
 
-If your Supabase project already has users in Authentication, also run:
+Two situational files:
 
-5. `supabase/profile-auto-create.sql`
+- `supabase/profile-auto-create.sql` — run if your project already has users in
+  Authentication. It backfills missing profile rows and installs the signup
+  trigger that keeps new users visible in Discover.
+- `supabase/discover-visibility-fix.sql` — run if real users exist but Discover
+  is blank. It refreshes the profile visibility rule.
 
-That file creates missing profile rows for existing users and installs the signup trigger that keeps new users visible in Discover.
+### Email confirmation
 
-If real users exist but Discover is blank, run:
-
-6. `supabase/discover-visibility-fix.sql`
-
-That file refreshes the profile visibility rule used by Discover.
-
-Use `reset.sql` only when you are okay deleting old test data.
+Signup expects confirmation to be on. In Supabase, go to
+**Authentication → Providers → Email** and enable **Confirm email**. With it off,
+accounts are confirmed instantly and the confirmation step is skipped.
 
 In Supabase Authentication URL settings, add:
 
